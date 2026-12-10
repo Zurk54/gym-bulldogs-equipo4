@@ -1,0 +1,19 @@
+Node v24.22.3 · 10 de diciembre de 2026
+node --test medicion.test.cjs evolucion.test.cjs
+
+✔ RF-19: hacen falta dos mediciones (2.8715ms)
+✔ RF-19: solo intervienen las dos últimas y se redondea al final (0.262ms)
+✔ RF-19: una disminución conserva el signo (0.1655ms)
+✔ RF-19: dos evaluaciones iguales tienen cambio cero (0.8252ms)
+✔ RF-19: redondear antes de restar altera la centésima (0.9531ms)
+✔ RF-10: 72 kg y 1.80 m producen 22.22 (2.9969ms)
+✔ RF-09: medidas inválidas en cualquiera de los campos (0.4286ms)
+✔ RF-11: una evaluación conserva sus medidas originales y el instante (0.2078ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.7889
