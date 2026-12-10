@@ -1,0 +1,26 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evaluaciones · Gym Bulldogs Old School</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f4ee;color:#172e33;font:18px/1.55 "Segoe UI",sans-serif}main{max-width:820px;margin:auto;padding:5vh 5vw}header{border-bottom:3px solid #14605a;padding-bottom:18px}h1{font-size:clamp(28px,5vw,48px);line-height:1.1}small{color:#435d62}label{display:inline-grid;margin:0 18px 12px 0}input,button{padding:10px;font:inherit}input{width:9em}button{background:#155e58;color:white;border:0;cursor:pointer}td,th{text-align:left;padding:8px;border-bottom:1px solid #aaa}table{width:100%}section{margin-top:24px}output{display:block;min-height:1.5em;color:#174d49}</style>
+<main><header><small>GYM BULLDOGS OLD SCHOOL · PROTOTIPO LOCAL</small><h1>Evaluaciones físicas</h1>Expediente S-004 · Socio de demostración · Sin membresía</header>
+<section><h2>Registro del Personal</h2><form id="captura"><label>Peso (kg)<input id="peso" type="number" required step="any"></label><label>Estatura (m)<input id="estatura" type="number" required step="any"></label><button>Guardar evaluación</button></form><output id="aviso" aria-live="polite"></output></section>
+
+<section><h2>Historial</h2><p id="vacio">El expediente aún no tiene evaluaciones.</p><table hidden id="tabla"><thead><tr><th>Registro</th><th>kg</th><th>m</th><th>IMC (kg/m²)</th></tr></thead><tbody id="filas"></tbody></table></section><small>Datos ficticios. Al recargar se inicia una demostración nueva.</small></main>
+<script src="medicion.js"></script>
+<script>
+const historial = [];
+const campo = id => document.getElementById(id);
+
+campo("captura").onsubmit = evento => {
+  evento.preventDefault();
+  try {
+    const registro = crearMedicion(campo("peso").valueAsNumber, campo("estatura").valueAsNumber);
+    historial.unshift(registro);
+    const fila = campo("filas").insertRow(0);
+    const instante = new Date(registro.fecha).toLocaleString("es-MX");
+    for (const valor of [instante, registro.peso, registro.estatura, registro.imc.toFixed(2)]) fila.insertCell().textContent = valor;
+    campo("tabla").hidden = false;
+    campo("vacio").hidden = true;
+    campo("aviso").textContent = "Evaluación guardada.";
+    
+  } catch (error) { campo("aviso").textContent = error.message; }
+};
+</script></html>
